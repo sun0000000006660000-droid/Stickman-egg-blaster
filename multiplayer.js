@@ -182,3 +182,10 @@ setInterval(() => {
 
   if (mp.finished && mp.opponentFinished) mpResult();
 }, 250);
+
+// Automatically join a room from the Telegram match link.
+const autoRoom = new URLSearchParams(window.location.search).get("room");
+
+if (autoRoom && /^[A-Z0-9]{6}$/i.test(autoRoom.trim())) {
+  mpConnect(autoRoom.trim().toUpperCase());
+}
