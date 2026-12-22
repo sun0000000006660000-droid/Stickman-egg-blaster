@@ -1,0 +1,12 @@
+name = "sun-egg-blaster-multiplayer"
+main = "src/worker.js"
+compatibility_date = "2026-12-22"
+
+[durable_objects]
+bindings = [
+  { name = "ROOMS", class_name = "GameRoom" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["GameRoom"]
